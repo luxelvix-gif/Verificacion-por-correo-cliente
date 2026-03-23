@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+    <head>
+        <meta charset="UTF-8">
+        <title>Error de verificación</title>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+        <style>
+            body {
+                margin: 0;
+                font-family: 'Segoe UI', Arial, sans-serif;
+                background: linear-gradient(135deg, #4e73df, #1cc88a);
+                height: 100vh;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                overflow: hidden;
+            }
+
+            body::before,
+            body::after {
+                content: "";
+                position: absolute;
+                border-radius: 50%;
+                background: rgba(255,255,255,0.15);
+                animation: float 8s infinite ease-in-out;
+            }
+
+            body::before {
+                width: 260px;
+                height: 260px;
+                top: -50px;
+                left: -50px;
+            }
+
+            body::after {
+                width: 360px;
+                height: 360px;
+                bottom: -100px;
+                right: -100px;
+                animation-direction: reverse;
+            }
+
+            @keyframes float {
+                0%,100% {
+                    transform: translateY(0);
+                }
+                50% {
+                    transform: translateY(30px);
+                }
+            }
+
+            .error-container {
+                background: rgba(255,255,255,0.95);
+                max-width: 460px;
+                padding: 45px 35px;
+                border-radius: 16px;
+                box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+                text-align: center;
+                animation: fadeIn 0.7s ease;
+                z-index: 2;
+            }
+
+            @keyframes fadeIn {
+                from {
+                    opacity: 0;
+                    transform: translateY(25px);
+                }
+                to {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+            }
+
+            .icon {
+                width: 90px;
+                height: 90px;
+                margin: 0 auto 20px;
+                border-radius: 50%;
+                background: linear-gradient(135deg, #dc3545, #b02a37);
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                color: white;
+                font-size: 42px;
+                animation: shake 0.6s ease;
+            }
+
+            @keyframes shake {
+                0% {
+                    transform: translateX(0);
+                }
+                25% {
+                    transform: translateX(-6px);
+                }
+                50% {
+                    transform: translateX(6px);
+                }
+                75% {
+                    transform: translateX(-4px);
+                }
+                100% {
+                    transform: translateX(0);
+                }
+            }
+
+            h2 {
+                color: #333;
+                margin-bottom: 10px;
+            }
+
+            p {
+                color: #666;
+                font-size: 15px;
+                margin-bottom: 25px;
+                line-height: 1.5;
+            }
+
+            .actions {
+                display: flex;
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            .btn {
+                padding: 14px;
+                border-radius: 8px;
+                text-decoration: none;
+                font-weight: bold;
+                transition: transform 0.2s, box-shadow 0.2s;
+                cursor: pointer;
+                border: none;
+            }
+
+            .btn-primary {
+                background: linear-gradient(135deg, #4e73df, #1cc88a);
+                color: white;
+            }
+
+            .btn-secondary {
+                background: #f1f1f1;
+                color: #333;
+            }
+
+            .btn:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+            }
+
+            .alert {
+                margin-top: 20px;
+                padding: 12px;
+                border-radius: 8px;
+                font-size: 14px;
+            }
+
+            .alert-success {
+                background: #d1e7dd;
+                color: #0f5132;
+            }
+
+            .alert-error {
+                background: #f8d7da;
+                color: #842029;
+            }
+        </style>
+    </head>
+
+    <body>
+
+        <div class="error-container">
+            <div class="icon">❌</div>
+
+            <h2>Verificación fallida</h2>
+
+            <p th:if="${reason == 'EXPIRED'}">
+                El enlace de verificación ha expirado.  
+                Solicita uno nuevo para completar tu registro.
+            </p>
+
+            <p th:if="${reason == 'INVALID'}">
+                El enlace de verificación no es válido o ya fue utilizado.
+            </p>
+
+            <p th:if="${reason == null}">
+                No fue posible verificar tu cuenta. Intenta nuevamente.
+            </p>
+
+            <div class="actions">
+
+                <a th:href="@{/usuario/reenviar-correo}" class="btn btn-secondary">
+                    Reenviarme correo
+                </a>
+
+                <a th:href="@{/usuario/registrar}" class="btn btn-secondary">
+                    Registrarse nuevamente
+                </a>
+
+                <a th:href="@{/usuario/login}" class="btn btn-secondary">
+                    Volver al login
+                </a>
+            </div>
+
+            <div th:if="${success}" class="alert alert-success" th:text="${success}"></div>
+            <div th:if="${error}" class="alert alert-error" th:text="${error}"></div>
+        </div>
+
+    </body>
+</html>
